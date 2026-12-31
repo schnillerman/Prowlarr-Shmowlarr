@@ -60,7 +60,7 @@ function createMapStateToProps() {
 function createMapDispatchToProps(dispatch, props) {
   return {
     onGoToAddNewMovie(query) {
-      dispatch(setSearchDefault({ searchQuery: query }));
+      dispatch(setSearchDefault({ searchQuery: query, searchRequest: Date.now() }));
       dispatch(push(`${window.Prowlarr.urlBase}/search`));
     }
   };
