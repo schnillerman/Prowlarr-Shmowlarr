@@ -8,7 +8,7 @@ the change was tested by hand.
   - Before: only the field at the bottom was filled.
   - Expected: the new search runs; from other pages as before.
 
-- [ ] **The loading indicator shows for a search from the header (#2)**
+- [x] **The loading indicator shows for a search from the header (#2)**
   - Where: search box in the page header, on the search results page with results.
   - Before: the old results stayed until the new ones arrived, without the loading indicator.
   - Expected: the old results disappear, the indicator shows, then the new results.
