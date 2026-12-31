@@ -1,3 +1,16 @@
+# Prowlarr-Shmowlarr
+
+A fork of [Prowlarr](https://github.com/Prowlarr/Prowlarr), based on its release v3.2.1.5871.
+
+- **Change of this fork:** a search from the search box of the page header also starts on the search results page.
+- **[Upstream references](UPSTREAM.md):** the pull requests of this fork and their upstream counterparts.
+- **Image:** `ghcr.io/schnillerman/prowlarr-shmowlarr:<commit>`: the linuxserver image of the same version with the
+  interface of this fork; program and database are unchanged.
+
+Everything below is the upstream README.
+
+---
+
 # Prowlarr
 
 [![Build Status](https://dev.azure.com/Prowlarr/Prowlarr/_apis/build/status/Prowlarr.Prowlarr?branchName=develop)](https://dev.azure.com/Prowlarr/Prowlarr/_build/latest?definitionId=1&branchName=develop)

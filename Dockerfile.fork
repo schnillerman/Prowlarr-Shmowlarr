@@ -1,0 +1,12 @@
+# Image of this fork: the linuxserver image of the same Prowlarr version with the interface built from this source.
+# Program and database are those of the base image; change both versions together.
+FROM node:24-alpine AS ui
+WORKDIR /src
+COPY package.json yarn.lock .yarnrc tsconfig.json ./
+RUN yarn install --frozen-lockfile --network-timeout 120000
+COPY frontend ./frontend
+RUN yarn build --env production
+
+FROM lscr.io/linuxserver/prowlarr:3.2.1.5871-ls174
+RUN test -f /app/prowlarr/bin/UI/index.html && rm -rf /app/prowlarr/bin/UI
+COPY --from=ui /src/_output/UI /app/prowlarr/bin/UI
