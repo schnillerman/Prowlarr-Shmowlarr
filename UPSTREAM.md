@@ -6,6 +6,7 @@ Issues and pull requests of this fork that relate to [Prowlarr/Prowlarr](https:/
 
 | Upstream | Title | Upstream state | Fork issues | Fork PRs | Release |
 | --- | --- | --- | --- | --- | --- |
+| [Issue 2995](https://redirect.github.com/Prowlarr/Prowlarr/issues/2995) | Search from the header does nothing on the search results page | open | — | [#3](https://github.com/schnillerman/Prowlarr-Shmowlarr/pull/3), [#4](https://github.com/schnillerman/Prowlarr-Shmowlarr/pull/4) | — |
 | [PR 2994](https://redirect.github.com/Prowlarr/Prowlarr/pull/2994) | Fixed: Search from the header on the search results page | open | — | — | — |
 | [Issue 2993](https://redirect.github.com/Prowlarr/Prowlarr/issues/2993) | Search from the header does nothing on the search results page | closed | — | — | — |
 
