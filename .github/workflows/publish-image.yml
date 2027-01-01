@@ -1,5 +1,6 @@
 # Builds the image of this fork (Dockerfile.fork) and publishes it to the container registry of the fork, tagged with
-# the first 8 hex of the commit. The build also is the check of pull requests: it compiles the interface.
+# the first 8 hex of the commit. The build also is the check of pull requests and of the
+# upstream/<tag> branches: it compiles the interface and pushes nothing there.
 name: Publish image
 run-name: Image ${{ github.ref_name }}
 on:
@@ -22,7 +23,7 @@ jobs:
           persist-credentials: false
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/heads/upstream/')
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -35,7 +36,7 @@ jobs:
           context: .
           file: Dockerfile.fork
           platforms: linux/amd64
-          push: ${{ github.event_name != 'pull_request' }}
+          push: ${{ github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/heads/upstream/') }}
           tags: ${{ steps.meta.outputs.image }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
